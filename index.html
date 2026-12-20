@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ef">
+  <meta name="description" content="Ankush Gupta — Software Engineer, Full-Stack and AI Developer.">
+  <title>Ankush Gupta — Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f3ef;
+      --ink: #20231f;
+      --muted: #747771;
+      --line: rgba(35, 41, 35, .11);
+      --card: #fffefa;
+      --surface: #f7f7f2;
+      --accent: #426b55;
+      --accent-soft: #e7efe8;
+      --shadow: 0 28px 80px rgba(44, 47, 39, .12), 0 3px 12px rgba(44, 47, 39, .05);
+      --hero: #202d27;
+      --hero-ink: #f7f7ef;
+      --hero-muted: rgba(247, 247, 239, .68);
+      --focus: #769d83;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #151916;
+      --ink: #eef1eb;
+      --muted: #a2aaa1;
+      --line: rgba(232, 238, 229, .12);
+      --card: #202621;
+      --surface: #252d27;
+      --accent: #9bc7a8;
+      --accent-soft: #293b30;
+      --shadow: 0 28px 80px rgba(0, 0, 0, .36), 0 3px 12px rgba(0, 0, 0, .18);
+      --hero: #101712;
+      --hero-ink: #f1f4ed;
+      --hero-muted: rgba(241, 244, 237, .66);
+      --focus: #a5d0af;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--page); }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 56px 24px 28px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 12%, rgba(167, 190, 157, .17), transparent 35%),
+        radial-gradient(ellipse at 90% 84%, rgba(213, 196, 164, .18), transparent 32%),
+        var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .3s ease, color .3s ease;
+    }
+
+    button, a { font: inherit; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+    .page-shell { width: min(100%, 780px); }
+    .topbar { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+    .theme-toggle {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--card);
+      box-shadow: 0 3px 12px rgba(20, 25, 20, .04);
+      cursor: pointer;
+      transition: transform .2s ease, background-color .3s ease, border-color .3s ease;
+    }
+    .theme-toggle:hover { transform: translateY(-2px); }
+    .theme-toggle svg { width: 16px; height: 16px; color: var(--accent); }
+    .theme-label { font-size: 12px; font-weight: 650; letter-spacing: .01em; }
+
+    .profile-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      animation: rise-in .7s cubic-bezier(.2,.75,.25,1) both;
+      transition: background-color .3s ease, border-color .3s ease;
+    }
+    .hero {
+      position: relative;
+      min-height: 302px;
+      overflow: hidden;
+      padding: 38px 46px 35px;
+      color: var(--hero-ink);
+      background:
+        radial-gradient(ellipse at 81% 17%, rgba(143, 177, 145, .24), transparent 33%),
+        linear-gradient(125deg, #26382e 0%, var(--hero) 70%);
+      transition: background .3s ease;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      right: -78px;
+      top: -168px;
+      border: 1px solid rgba(240, 247, 237, .14);
+      border-radius: 50%;
+      box-shadow: 0 0 0 34px rgba(240, 247, 237, .035), 0 0 0 68px rgba(240, 247, 237, .025);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "AG";
+      position: absolute;
+      right: 44px;
+      bottom: 7px;
+      color: rgba(245, 247, 239, .055);
+      font: 700 178px/.9 Georgia, "Times New Roman", serif;
+      letter-spacing: -.1em;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 560px; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 25px;
+      color: var(--hero-muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow-mark { width: 23px; height: 1px; background: #a8c8a8; }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(42px, 7vw, 58px);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: 1.02;
+    }
+    .role {
+      margin: 14px 0 0;
+      color: var(--hero-muted);
+      font-size: 14px;
+      font-weight: 450;
+      letter-spacing: .005em;
+    }
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 27px;
+      padding: 9px 12px;
+      border: 1px solid rgba(225, 239, 223, .16);
+      border-radius: 999px;
+      color: #e0ecdf;
+      background: rgba(255, 255, 255, .065);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .015em;
+      backdrop-filter: blur(8px);
+    }
+    .availability-dot {
+      position: relative;
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-radius: 50%;
+      background: #9ed19e;
+      box-shadow: 0 0 0 3px rgba(158, 209, 158, .12);
+    }
+    .card-body { padding: 33px 46px 35px; }
+    .section-label {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .description {
+      max-width: 610px;
+      margin: 0;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.75;
+      letter-spacing: -.008em;
+    }
+    .skills-block { margin-top: 26px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill {
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      background: var(--surface);
+      font-size: 11px;
+      font-weight: 600;
+      transition: transform .18s ease, border-color .18s ease, background-color .3s ease;
+    }
+    .skill:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .divider { height: 1px; margin: 29px 0 24px; background: var(--line); }
+    .actions { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .button {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 15px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .18s ease, background-color .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button svg { width: 15px; height: 15px; }
+    .button-primary { color: #f8faf6; background: #355943; }
+    [data-theme="dark"] .button-primary { color: #17251b; background: #a8cdb0; }
+    .button-primary:hover { background: #294b36; }
+    [data-theme="dark"] .button-primary:hover { background: #bad9c0; }
+    .button-secondary { border-color: var(--line); color: var(--ink); background: var(--card); }
+    .button-secondary:hover { border-color: var(--accent); }
+    .social-links { display: flex; align-items: center; gap: 8px; }
+    .social-link {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--muted);
+      background: var(--card);
+      transition: transform .18s ease, color .18s ease, border-color .18s ease;
+    }
+    .social-link:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+    .social-link svg { width: 17px; height: 17px; }
+    .site-footer { margin-top: 20px; color: var(--muted); text-align: center; font-size: 11px; letter-spacing: .02em; }
+    .site-footer span { color: var(--ink); font-weight: 650; }
+    .toast {
+      position: fixed;
+      z-index: 5;
+      left: 50%;
+      bottom: 26px;
+      padding: 11px 15px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--ink);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      font-size: 12px;
+      font-weight: 650;
+      opacity: 0;
+      transform: translate(-50%, 12px);
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease, background-color .3s ease;
+    }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 600px) {
+      body { padding: 24px 15px 20px; }
+      .topbar { margin-bottom: 12px; }
+      .profile-card { border-radius: 20px; }
+      .hero { min-height: 276px; padding: 30px 25px 27px; }
+      .hero::after { right: 20px; bottom: 8px; font-size: 130px; }
+      .eyebrow { margin-bottom: 24px; font-size: 9px; }
+      .role { max-width: 285px; font-size: 13px; line-height: 1.5; }
+      .availability { margin-top: 24px; font-size: 10px; }
+      .card-body { padding: 27px 25px 28px; }
+      .description { font-size: 14px; }
+      .divider { margin: 24px 0 20px; }
+      .actions { align-items: flex-start; flex-direction: column; }
+      .social-links { align-self: flex-end; }
+    }
+    @media (max-width: 380px) {
+      .contact-actions { width: 100%; }
+      .contact-actions .button { flex: 1; padding: 0 10px; }
+      .availability { gap: 7px; padding-inline: 9px; }
+      .hero { padding-inline: 21px; }
+      .card-body { padding-inline: 21px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <div class="topbar">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        <span class="theme-label" id="theme-label">Dark mode</span>
+      </button>
+    </div>
+
+    <article class="profile-card" aria-labelledby="profile-name">
+      <header class="hero">
+        <div class="hero-content">
+          <p class="eyebrow"><span class="eyebrow-mark"></span> Developer profile</p>
+          <h1 id="profile-name">Ankush Gupta</h1>
+          <p class="role">Software Engineer <span aria-hidden="true">·</span> Full-Stack and AI Developer</p>
+          <p class="availability"><span class="availability-dot" aria-hidden="true"></span> Open to Software Engineering Opportunities</p>
+        </div>
+      </header>
+
+      <div class="card-body">
+        <section aria-labelledby="about-heading">
+          <h2 class="section-label" id="about-heading">A little about me</h2>
+          <p class="description">Final-year Computer Science student passionate about building scalable applications and AI-powered products.</p>
+        </section>
+
+        <section class="skills-block" aria-labelledby="skills-heading">
+          <h2 class="section-label" id="skills-heading">Tools I work with</h2>
+          <div class="skills" aria-label="Skills">
+            <span class="skill">JavaScript / TypeScript</span>
+            <span class="skill">React / Next.js</span>
+            <span class="skill">Python / FastAPI</span>
+          </div>
+        </section>
+
+        <div class="divider" role="presentation"></div>
+        <div class="actions">
+          <div class="contact-actions">
+            <a class="button button-primary" href="mailto:ankush443gupta@gmail.com" aria-label="Email Ankush Gupta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg>
+              Get in touch
+            </a>
+            <button class="button button-secondary" id="copy-email" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+              Copy email
+            </button>
+          </div>
+          <nav class="social-links" aria-label="Social profiles">
+            <a class="social-link" href="https://github.com/Ankushh443" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.31-3.76-1.31-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.43-2.2 1.15-2.98-.11-.28-.5-1.41.11-2.94 0 0 .94-.3 3.06 1.14a10.6 10.6 0 0 1 5.57 0c2.12-1.44 3.06-1.14 3.06-1.14.61 1.53.22 2.66.11 2.94.72.78 1.15 1.77 1.15 2.98 0 4.27-2.6 5.21-5.08 5.49.4.34.75 1.02.75 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"></path></svg>
+            </a>
+            <a class="social-link" href="https://linkedin.com/in/Ankushh443" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.73H4.98V9.25h2.95v9.48ZM6.46 7.95a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.27 10.78h-2.94v-4.61c0-1.1-.02-2.51-1.53-2.51-1.53 0-1.76 1.19-1.76 2.43v4.69H9.56V9.25h2.82v1.3h.04c.39-.74 1.35-1.53 2.78-1.53 2.98 0 3.53 1.96 3.53 4.51v5.2Z"></path></svg>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </article>
+
+    <footer class="site-footer">Designed &amp; Built by <span>Ankush Gupta</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+      const copyButton = document.getElementById('copy-email');
+      const toast = document.getElementById('toast');
+      const email = 'ankush443gupta@gmail.com';
+      const preference = window.matchMedia('(prefers-color-scheme: dark)');
+      let toastTimer;
+
+      const sunIcon = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>';
+      const moonIcon = '<path d="M20.5 14.1A8.5 8.5 0 0 1 9.9 3.5 8.5 8.5 0 1 0 20.5 14.1Z"></path>';
+
+      function applyTheme(theme) {
+        const dark = theme === 'dark';
+        root.dataset.theme = theme;
+        themeIcon.innerHTML = dark ? sunIcon : moonIcon;
+        themeLabel.textContent = dark ? 'Light mode' : 'Dark mode';
+        toggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
+        toggle.setAttribute('aria-pressed', String(dark));
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#151916' : '#f4f3ef';
+      }
+
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('ankush-profile-theme'); } catch (_) { /* Storage may be unavailable in private contexts. */ }
+      applyTheme(savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : (preference.matches ? 'dark' : 'light'));
+
+      toggle.addEventListener('click', () => {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('ankush-profile-theme', next); } catch (_) { /* The toggle still works without storage. */ }
+      });
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('is-visible');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2400);
+      }
+
+      async function copyEmail() {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(email);
+          } else {
+            const field = document.createElement('textarea');
+            field.value = email;
+            field.setAttribute('readonly', '');
+            field.style.position = 'fixed';
+            field.style.opacity = '0';
+            document.body.appendChild(field);
+            field.select();
+            const copied = document.execCommand('copy');
+            field.remove();
+            if (!copied) throw new Error('Copy command unavailable');
+          }
+          showToast('Email copied to clipboard');
+        } catch (_) {
+          showToast('Email: ' + email);
+        }
+      }
+
+      copyButton.addEventListener('click', copyEmail);
+      preference.addEventListener?.('change', (event) => {
+        if (!localStorageHasTheme()) applyTheme(event.matches ? 'dark' : 'light');
+      });
+
+      function localStorageHasTheme() {
+        try { return localStorage.getItem('ankush-profile-theme') !== null; } catch (_) { return true; }
+      }
+    })();
+  </script>
+</body>
+</html>
